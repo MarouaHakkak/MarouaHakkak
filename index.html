@@ -1,246 +1,607 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Maroua Hakkak · Mechatronics Engineer</title>
-<meta name="description" content="Maroua Hakkak, mechatronics engineer (ENSA Tétouan, 2026): instrumentation, automation and predictive maintenance projects.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maroua Hakkak Portfolio</title>
+<meta name="claude:search" content="An engineering portfolio laid out like a technical datasheet, with case studies of mechatronics projects. A header with a photo, a short introduction and links to the CV, LinkedIn and email. Each project shows the problem, the approach, key figures, screenshots and results. It also lists certifications and contact details.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --navy: #0b2545; --blue: #1d4ed8; --sky: #e8f0fe; --ink: #1f2937;
-    --muted: #5b6474; --line: #e5e7eb; --bg: #f7f9fc; --white: #ffffff;
+/* Layout idea: an engineering datasheet. Narrow reading column, spec rows in mono, figures in a ruled grid. */
+:root{
+  --paper:#F3F5F7;
+  --sheet:#FFFFFF;
+  --ink:#0E1A2B;
+  --muted:#556274;
+  --rule:#D5DCE4;
+  --accent:#C2410C;
+  --accent-soft:#FDEBDD;
+  --blue:#1E4FA8;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0D141E;--sheet:#141E2B;--ink:#E6ECF3;--muted:#9AA8B9;--rule:#273546;
+    --accent:#F08A4B;--accent-soft:#3A2416;--blue:#7FA8F0;color-scheme:dark;
   }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
-         color: var(--ink); background: var(--bg); line-height: 1.6; }
-  a { color: var(--blue); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+}
+:root[data-theme="dark"]{
+  --paper:#0D141E;--sheet:#141E2B;--ink:#E6ECF3;--muted:#9AA8B9;--rule:#273546;
+  --accent:#F08A4B;--accent-soft:#3A2416;--blue:#7FA8F0;color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+img,video{max-width:100%;display:block}
+a{color:var(--blue)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.mono{font-family:var(--mono);font-size:.82em;letter-spacing:.01em}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
 
-  /* Nav */
-  nav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,0.92);
-        backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
-  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 58px; }
-  nav .brand { font-weight: 700; color: var(--navy); }
-  nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; }
-  nav ul a { color: var(--muted); font-size: 15px; }
+/* Header */
+header.top{padding:56px 0 40px;border-bottom:1px solid var(--rule)}
+.top .hero{display:grid;grid-template-columns:160px 1fr;gap:36px;align-items:center}
+.top .photo{width:160px;height:204px;object-fit:cover;border-radius:6px;border:1px solid var(--rule)}
+.top .tag{display:inline-block;font-family:var(--mono);font-size:13px;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:2px 12px;margin-bottom:18px}
+.top h1{font-size:clamp(38px,6vw,60px);font-weight:800;letter-spacing:-.02em}
+.top .role{font-size:clamp(18px,2.4vw,22px);color:var(--muted);margin:10px 0 0;max-width:40ch}
+.top .intro{margin:14px 0 0;max-width:60ch}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0;padding:0;list-style:none;align-items:center}
+.links a{display:inline-block;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--blue);color:var(--blue);border-radius:4px;padding:9px 16px;min-height:44px;line-height:24px}
+.links a.main{background:var(--blue);color:var(--sheet)}
+.links .txt{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.focus{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:0;list-style:none}
+.focus li{font-family:var(--mono);font-size:13px;background:var(--sheet);border:1px solid var(--rule);border-radius:4px;padding:4px 10px}
 
-  /* Hero */
-  .hero { background: linear-gradient(135deg, var(--navy) 0%, #13315c 55%, var(--blue) 100%);
-          color: var(--white); padding: 72px 0 64px; }
-  .hero .wrap { display: flex; align-items: center; gap: 40px; }
-  .hero img { width: 170px; height: 170px; border-radius: 50%; object-fit: cover;
-              border: 5px solid rgba(255,255,255,0.9); flex: 0 0 auto; }
-  .hero h1 { margin: 0; font-size: 40px; letter-spacing: -0.5px; }
-  .hero .role { margin: 6px 0 14px; font-size: 20px; color: #cfe0ff; }
-  .hero p { margin: 0 0 22px; max-width: 620px; color: #e7eefc; }
-  .btn { display: inline-block; padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 15px;
-         margin: 0 8px 8px 0; }
-  .btn-light { background: var(--white); color: var(--navy); }
-  .btn-ghost { border: 1.5px solid rgba(255,255,255,0.7); color: var(--white); }
-  .btn:hover { text-decoration: none; opacity: 0.92; }
+/* Index */
+.index{padding:36px 0 8px}
+.index h2{font-size:14px;font-family:var(--mono);font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px}
+.index ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.index li{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rule)}
+.index li .n{font-family:var(--mono);color:var(--muted);font-size:14px}
+.index li a{font-family:var(--display);font-weight:700;font-size:19px;color:var(--ink);text-decoration:none}
+.index li a:hover{color:var(--accent)}
+.index li .d{display:block;color:var(--muted);font-size:15px}
+.state{font-family:var(--mono);font-size:12px;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.state.done{background:var(--accent-soft);color:var(--accent)}
+.state.wip{border:1px dashed var(--muted);color:var(--muted)}
 
-  section { padding: 60px 0; }
-  section.alt { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  h2 { font-size: 28px; color: var(--navy); margin: 0 0 26px; }
-  h3 { margin: 0 0 6px; font-size: 20px; color: var(--navy); }
+/* Case study */
+article.case{background:var(--sheet);border:1px solid var(--rule);border-radius:6px;margin:40px 0;overflow:hidden}
+.case-head{padding:36px 36px 28px;border-bottom:1px solid var(--rule)}
+.case-head .kicker{font-family:var(--mono);font-size:13px;color:var(--accent)}
+.case-head h2{font-size:clamp(30px,4.5vw,44px);font-weight:800;letter-spacing:-.015em;margin-top:6px}
+.case-head .lede{font-size:19px;max-width:62ch;margin:14px 0 0;color:var(--ink)}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;border-bottom:1px solid var(--rule)}
+.spec div{padding:16px 36px 16px 36px;border-right:1px solid var(--rule)}
+.spec div:last-child{border-right:0}
+.spec dt{font-family:var(--mono);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.spec dd{margin:4px 0 0;font-size:15px}
+.figs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--rule)}
+.fig{padding:24px 20px 22px 36px;border-right:1px solid var(--rule)}
+.fig:last-child{border-right:0}
+.fig b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(30px,4vw,42px);line-height:1;font-variant-numeric:tabular-nums}
+.fig span{display:block;margin-top:8px;font-size:14px;color:var(--muted);line-height:1.4}
+.fig.hl b{color:var(--accent)}
+.body{padding:8px 36px 40px}
+.body section{padding-top:32px}
+.body h3{font-size:24px;font-weight:700;margin-bottom:10px}
+.body h3 .sn{font-family:var(--mono);font-size:14px;font-weight:400;color:var(--accent);margin-right:10px;vertical-align:3px}
+.body p{max-width:66ch;margin:0 0 14px}
+.body ul{max-width:66ch;padding-left:20px;margin:0 0 14px}
+.body li{margin-bottom:6px}
+blockquote{margin:18px 0;padding:14px 20px;border-left:3px solid var(--accent);background:var(--paper);max-width:66ch;font-style:italic}
+figure{margin:20px 0 8px}
+figure img,figure video{border:1px solid var(--rule);border-radius:4px;width:100%}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px;max-width:66ch}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.layers{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:none}
+.layers li{border:1px solid var(--rule);border-top:3px solid var(--blue);border-radius:4px;padding:14px 16px;margin:0}
+.layers li b{font-family:var(--display);display:block;margin-bottom:4px}
+.layers li .mono{color:var(--blue)}
+.tbl{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tfoot td{font-weight:600;border-bottom:0}
+.note{font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:12px 0}
+.chips li{font-family:var(--mono);font-size:13px;border:1px solid var(--rule);border-radius:4px;padding:3px 9px;margin:0}
 
-  /* Projects */
-  .project { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center;
-             background: var(--white); border: 1px solid var(--line); border-radius: 14px;
-             padding: 26px; margin-bottom: 24px; }
-  .project .visual { border-radius: 10px; overflow: hidden; background: var(--sky); min-height: 210px;
-                     display: flex; align-items: center; justify-content: center; }
-  .project .visual img { width: 100%; display: block; }
-  .visual.mag { background: linear-gradient(135deg, #0b2545, #1d4ed8); color: #fff; padding: 26px; align-self: stretch; }
-  .visual.mag .big { font-size: 46px; font-weight: 800; line-height: 1; }
-  .visual.mag .small { font-size: 14px; color: #cfe0ff; margin-top: 8px; }
-  .tag { display: inline-block; font-size: 12px; font-weight: 600; color: var(--blue); background: var(--sky);
-         border-radius: 999px; padding: 3px 10px; margin: 0 6px 6px 0; }
-  .meta { color: var(--muted); font-size: 14px; margin-bottom: 10px; }
-  .project ul { margin: 10px 0 14px; padding-left: 20px; }
-  .note { font-size: 13px; color: var(--muted); }
+footer{padding:32px 0 56px;color:var(--muted);font-size:14px;border-top:1px solid var(--rule);margin-top:40px}
 
-  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .card { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
-  .card h4 { margin: 0 0 6px; color: var(--navy); font-size: 16px; }
-  .card p { margin: 0; color: var(--muted); font-size: 14px; }
-
-  /* Timeline */
-  .item { display: grid; grid-template-columns: 170px 1fr; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--line); }
-  .item:last-child { border-bottom: none; }
-  .item .when { color: var(--muted); font-size: 14px; font-weight: 600; }
-  .item ul { margin: 6px 0 0; padding-left: 20px; }
-
-  /* Skills */
-  .skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px 30px; }
-  .skills div b { display: block; color: var(--navy); margin-bottom: 4px; }
-  .skills div span { color: var(--muted); font-size: 15px; }
-
-  footer { background: var(--navy); color: #cfe0ff; padding: 46px 0; text-align: center; }
-  footer h2 { color: var(--white); }
-  footer a { color: var(--white); font-weight: 600; }
-  footer .links { font-size: 17px; margin-bottom: 14px; }
-  footer small { color: #9fb3d9; }
-
-  @media (max-width: 760px) {
-    nav ul { display: none; }
-    .hero .wrap { flex-direction: column; text-align: center; }
-    .hero h1 { font-size: 32px; }
-    .project { grid-template-columns: 1fr; padding: 20px; }
-    .grid3, .skills { grid-template-columns: 1fr; }
-    .item { grid-template-columns: 1fr; gap: 4px; }
-  }
+@media (max-width:760px){
+  .figs{grid-template-columns:1fr 1fr}
+  .fig:nth-child(2){border-right:0}
+  .fig:nth-child(-n+2){border-bottom:1px solid var(--rule)}
+  .two,.layers{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .top .hero{grid-template-columns:1fr;gap:22px}
+  .top .photo{width:130px;height:166px}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  .case-head,.body{padding-left:18px;padding-right:18px}
+  .spec div,.fig{padding-left:18px;padding-right:14px}
+  .spec div{border-right:0;border-bottom:1px solid var(--rule)}
+  .index li{grid-template-columns:36px 1fr}
+  .index li .state{grid-column:2;justify-self:start}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+html{scroll-behavior:smooth}
 </style>
 </head>
 <body>
 
-<nav>
-  <div class="wrap">
-    <span class="brand">Maroua Hakkak</span>
-    <ul>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="wrap">
-    <img src="photo.jpg" alt="Portrait of Maroua Hakkak">
+<header class="top">
+  <div class="wrap hero">
+    <img class="photo" src="photo.jpg" alt="Portrait of Maroua Hakkak">
     <div>
+      <span class="tag">Engineering portfolio · 2026</span>
       <h1>Maroua Hakkak</h1>
-      <div class="role">Mechatronics Engineer · Instrumentation, Automation &amp; Predictive Maintenance</div>
-      <p>State Engineering Degree in Mechatronics (ENSA Tétouan, 2026), based in Casablanca, Morocco. I turn industrial measurements into decisions engineers can trust, from instrument data and control logic to validated tools.</p>
-      <a class="btn btn-light" href="#projects">See my projects</a>
-      <a class="btn btn-ghost" href="https://github.com/MarouaHakkak" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn btn-ghost" href="https://www.linkedin.com/in/maroua-hakkak" target="_blank" rel="noopener">LinkedIn</a>
+      <p class="role">State Engineer in Mechatronics, ENSA Tétouan. I build tools that connect field instruments, process data and maintenance decisions.</p>
+      <p class="intro">I work where mechanics, electronics and control meet. These case studies show what I did on each project, how I approached it and what it proved.</p>
+      <ul class="links">
+        <li><a class="main" href="cv.html">CV</a></li>
+        <li><a href="https://www.linkedin.com/in/maroua-hakkak">LinkedIn</a></li>
+        <li><a href="https://github.com/MarouaHakkak">GitHub</a></li>
+        <li><a href="mailto:marouahakkak@gmail.com">Email</a></li>
+        <li class="txt">marouahakkak@gmail.com</li>
+      </ul>
+      <ul class="focus">
+        <li>Instrumentation &amp; Control</li>
+        <li>Industrial automation</li>
+        <li>Electromechanical maintenance</li>
+        <li>Mechanical design (SolidWorks)</li>
+      </ul>
     </div>
   </div>
 </header>
 
-<section id="projects">
-  <div class="wrap">
-    <h2>Featured projects</h2>
+<main class="wrap">
 
-    <div class="project">
-      <div class="visual mag">
-        <div>
-          <div class="big">97.6%</div>
-          <div class="small">match with engineers' real material choices across three case studies</div>
-          <div class="small" style="margin-top:18px">142 flowmeters · 11 industrial projects · 50 fluids · 27 vendor models</div>
-        </div>
-      </div>
-      <div>
-        <h3>MagFlow AI</h3>
-        <div class="meta">Final-year project · JESA (OCP × Worley), Instrumentation &amp; Control · Feb–Jul 2026</div>
-        <span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">Expert system</span><span class="tag">Predictive maintenance</span>
-        <ul>
-          <li>Decision-support tool for electromagnetic flowmeters: material selection, vendor matching (ASME B16.5 checks), TCO and drift-risk assessment</li>
-          <li>Defined 13 drift indicators and a 7-horizon maintenance plan</li>
-          <li>Web app with dashboard, maintenance history, PDF datasheet import and an LLM assistant</li>
-        </ul>
-        <a href="https://github.com/MarouaHakkak/magflow-ai-demo" target="_blank" rel="noopener">View on GitHub →</a>
-        <div class="note">Public demo runs on synthetic data; project data stays confidential.</div>
-      </div>
-    </div>
+<nav class="index" aria-label="Projects">
+  <h2>Projects</h2>
+  <ol>
+    <li><span class="n">01</span><span><a href="#magflow">MagFlow AI</a><span class="d">Decision-support system for electromagnetic flowmeters · JESA (OCP × Worley)</span></span><span class="state done">Case study</span></li>
+    <li><span class="n">02</span><span><a href="#mecanum">Mecanum wheel for a 4-tonne AGV</a><span class="d">Design, strength analysis and 3D-printed prototype · Gretin Innovation</span></span><span class="state done">Case study</span></li>
+    <li><span class="n">03</span><span><a href="#rover">Red-object tracking robot</a><span class="d">Differential-drive mobile robot · ROS 2 · ESP32 · team project</span></span><span class="state done">Case study</span></li>
+    <li><span class="n">04</span><span><a href="#cell">Smart industrial manufacturing cell</a><span class="d">Automated inspection and sorting cell · ESP32 · Wokwi simulation · personal project</span></span><span class="state done">Case study</span></li>
+    <li><span class="n">05</span><span><a href="#other">Other academic projects</a><span class="d">Computer vision for traffic · automotive air-conditioning model</span></span></li>
+    <li><span class="n">06</span><span><a href="#more">Certifications and contact</a><span class="d">Coursera certificates · email · LinkedIn · GitHub</span></span></li>
+  </ol>
+</nav>
 
-    <div class="project">
-      <div class="visual">
-        <img src="https://raw.githubusercontent.com/MarouaHakkak/smart-manufacturing-cell/main/wokwi_circuit.png" alt="Wokwi simulation of the ESP32 inspection and sorting cell">
-      </div>
-      <div>
-        <h3>Smart Industrial Manufacturing Cell</h3>
-        <div class="meta">Personal project · 2026</div>
-        <span class="tag">ESP32</span><span class="tag">C++</span><span class="tag">State machine</span><span class="tag">Wokwi</span>
-        <ul>
-          <li>Simulated inspection and sorting cell with a 7-state machine, E-stop and part-jam fault handling</li>
-          <li>Validated with an 18-case test plan, built and tested step by step from firmware v1 to v8</li>
-          <li>Production counters and cycle time analysed in Python (10-part run: avg cycle 2.29 s)</li>
-        </ul>
-        <a href="https://github.com/MarouaHakkak/smart-manufacturing-cell" target="_blank" rel="noopener">View on GitHub →</a>
-        <div class="note">Simulation only, not a physical machine.</div>
-      </div>
-    </div>
-
-    <h3 style="margin:34px 0 14px">Other projects</h3>
-    <div class="grid3">
-      <div class="card">
-        <h4>Mecanum wheel design</h4>
-        <p>SolidWorks design and 3D-printed prototype for an omnidirectional industrial robot, validated in physical tests (Gretin Innovation).</p>
-      </div>
-      <div class="card">
-        <h4>Traffic-flow management</h4>
-        <p>Academic team project: real-time vehicle detection and tracking with computer vision, and automated decisions to optimise traffic.</p>
-      </div>
-      <div class="card">
-        <h4>Automotive air-conditioning model</h4>
-        <p>Academic project: modelling and simulation of the refrigeration cycle in MATLAB/Simulink.</p>
-      </div>
-    </div>
+<article class="case" id="magflow">
+  <div class="case-head">
+    <span class="kicker">01 · End-of-studies project (PFE)</span>
+    <h2>MagFlow AI</h2>
+    <p class="lede">A web application that turns a flowmeter's process conditions into a complete engineering recommendation: suitability check, materials, compatible vendor models, cost and drift risk, and a year-round maintenance plan. It is grounded in a database I built from real JESA projects for OCP.</p>
   </div>
+
+  <dl class="spec">
+    <div><dt>Where</dt><dd>JESA, Instrumentation &amp; Control dept., Casablanca</dd></div>
+    <div><dt>When</dt><dd>Feb – Jul 2026 · 19 weeks</dd></div>
+    <div><dt>My role</dt><dd>Data collection, expert rules, app design and validation</dd></div>
+    <div><dt>Stack</dt><dd>Python · Streamlit · openpyxl · Google Sheets · Claude Haiku API</dd></div>
+  </dl>
+
+  <div class="figs">
+    <div class="fig"><b>142</b><span>real instruments documented across 11 OCP projects</span></div>
+    <div class="fig"><b>27</b><span>flowmeter models from Emerson, Endress+Hauser and Krohne, cross-referenced</span></div>
+    <div class="fig"><b>50</b><span>service fluids mapped to electrode, liner, grounding and O-ring materials</span></div>
+    <div class="fig hl"><b>97.6%</b><span>average match with JESA engineers' material choices on 3 case studies</span></div>
+  </div>
+
+  <div class="body">
+
+    <section>
+      <h3><span class="sn">01</span>The problem</h3>
+      <p>Electromagnetic flowmeters measure flow in OCP process lines carrying phosphoric acid, phosphate slurry, sea water and potable water. When one degrades (electrode fouling, liner wear, a grounding fault) it rarely fails outright. It keeps sending a plausible but wrong value, and the control loops act on it: reagent overuse, off-spec product, unstable regulation. Finding the cause can take weeks.</p>
+      <p>Choosing the right materials and maintenance plan for each meter depended on knowledge scattered across vendor datasheets, an internal database and lessons learned from past projects. JESA asked for a decision-support tool that I&amp;C engineers could use without any AI expertise.</p>
+    </section>
+
+    <section>
+      <h3><span class="sn">02</span>The approach</h3>
+      <p>I chose a hybrid design. A <strong>rule-based expert system</strong> makes every engineering decision, so each recommendation can be traced back to a rule and a source. A <strong>language model</strong> (Claude Haiku) only acts as an assistant that answers questions and explains concepts.</p>
+      <p>Machine learning was ruled out on purpose: 142 project records describe which materials were chosen, but contain no failure history or time-series measurements. That is far too little to train a reliable model, and in an industrial setting an engineer has to be able to justify every choice.</p>
+      <ul class="layers">
+        <li><span class="mono">Layer 1</span><b>Input validation</b>Checks that a magnetic flowmeter suits the fluid, velocity and conductivity, and suggests a line size.</li>
+        <li><span class="mono">Layer 2</span><b>Material selection</b>Electrode, liner, body, grounding, penetrant ring, O-ring and flange coating for the fluid.</li>
+        <li><span class="mono">Layer 3</span><b>Vendor models</b>Compatible models from Emerson, Endress+Hauser and Krohne, with their equivalents.</li>
+        <li><span class="mono">Layer 4</span><b>TCO &amp; drift</b>CAPEX score, calibration interval, component lifetimes, drift risks and a maintenance plan.</li>
+      </ul>
+      <div class="two">
+        <figure>
+          <img src="input.jpg" alt="Recommendation Engine input form with process fluid, conductivity and tag number fields">
+          <figcaption>Input: fluid, pipe dimensions, operating conditions and notes.</figcaption>
+        </figure>
+        <figure>
+          <img src="layers.jpg" alt="Results showing Layer 1 input validation and Layer 2 material selection">
+          <figcaption>Layers 1 and 2: suitability check, then the full material set.</figcaption>
+        </figure>
+      </div>
+      <figure>
+        <img style="max-width:560px" src="layer3.jpg" alt="Layer 3 showing compatible flowmeter models from Emerson, Endress+Hauser and Krohne with their specifications">
+        <figcaption>Layer 3: compatible models from Emerson, Endress+Hauser and Krohne, with accuracy, pressure, protocols and diagnostics.</figcaption>
+      </figure>
+      <figure>
+        <img src="tco.jpg" alt="Layer 4 showing CAPEX score, calibration interval, liner and electrode life, and drift risk levels">
+        <figcaption>Layer 4: CAPEX breakdown, calibration interval, expected component life and drift risk per indicator.</figcaption>
+      </figure>
+      <figure>
+        <video src="magflow-demo.mp4" controls preload="metadata" playsinline></video>
+        <figcaption>Full demo (2 min 30 s): a strong phosphoric acid line, from input to the four layers, the maintenance plan, validation, maintenance history, project import, dashboard and assistant.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h3><span class="sn">03</span>The hardest part: the data</h3>
+      <p>Most of the work went into building the knowledge base, not the code. I collected data from JESA project datasheets, an internal materials database and the technical documentation of three vendors. Then I checked whether every source gave the same information.</p>
+      <p>They often didn't. Krohne rates its standard PFA liner to 180&nbsp;°C thanks to a stainless-steel mesh, while Endress+Hauser needs a separate high-temperature PFA grade for the same limit. The diameter range for a given liner differs from one vendor to another. I logged each contradiction, resolved it with my supervisors, and recorded the source of every value.</p>
+      <ul class="chips" aria-label="Knowledge base contents">
+        <li>14 electrode materials</li>
+        <li>14 liner materials</li>
+        <li>13 drift indicators</li>
+        <li>CAPEX / OPEX scoring</li>
+        <li>80+ catalogued sources</li>
+      </ul>
+      <p>Each drift indicator is linked to how it is measured, its root cause, the corrective action and the diagnostic each vendor provides (Smart Meter Verification, Heartbeat, OPTICHECK).</p>
+    </section>
+
+    <section>
+      <h3><span class="sn">04</span>Validation</h3>
+      <p>I tested the system on three fluids chosen to cover the service conditions in OCP plants: corrosive, abrasive and clean. For each one, I entered the real process conditions of an installed meter and compared the recommendation with the materials JESA engineers actually specified, on every project in the database that uses the same fluid.</p>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Case</th><th>Service</th><th>Instruments compared</th><th>Average match</th></tr></thead>
+          <tbody>
+            <tr><td>1 · Corrosive</td><td>Strong phosphoric acid (54%)</td><td class="num">4</td><td class="num">98.75%</td></tr>
+            <tr><td>2 · Abrasive</td><td>Phosphate rock slurry</td><td class="num">1</td><td class="num">100%</td></tr>
+            <tr><td>3 · Clean</td><td>Potable water</td><td class="num">6</td><td class="num">94.17%</td></tr>
+          </tbody>
+          <tfoot><tr><td colspan="3">Average across the three cases</td><td class="num">97.64%</td></tr></tfoot>
+        </table>
+      </div>
+      <p>The lowest score came from a desalinated-water line where the project used cheaper 316L electrodes and a hard-rubber liner, while the model recommended a more conservative Alloy C22 and PFA. The app flags this kind of gap and explains it with a cost comparison, so the engineer can decide.</p>
+      <p class="note">Limits: the abrasive case rests on a single reference project, and the validation covers 11 instruments. The 142 records are the reference database, not the test set.</p>
+    </section>
+
+    <section>
+      <h3><span class="sn">05</span>Beyond the recommendation</h3>
+      <ul>
+        <li><strong>Maintenance sheet:</strong> a per-instrument Excel file with a guideline, a month-by-month checklist and a history tab.</li>
+        <li><strong>Maintenance history:</strong> interventions logged by tag number and searchable years later.</li>
+        <li><strong>Project import:</strong> upload a datasheet PDF, the AI extracts the instruments, and new materials go to a review queue for an I&amp;C engineer before entering the database.</li>
+        <li><strong>Dashboard:</strong> statistics on materials and models across all projects, to support standardisation.</li>
+        <li><strong>Assistant:</strong> questions in natural language, with voice input in French, English, Arabic and Spanish.</li>
+      </ul>
+      <div class="two">
+        <figure>
+          <img src="excel.jpg" alt="Generated Excel maintenance checklist with monthly, quarterly, annual and multi-year tasks">
+          <figcaption>Generated maintenance checklist, ready for technicians.</figcaption>
+        </figure>
+        <figure>
+          <img src="assistant.jpg" alt="Dashboard with project analytics and the MagFlow assistant sidebar">
+          <figcaption>Project analytics and the assistant with voice input.</figcaption>
+        </figure>
+      </div>
+      <div class="two">
+        <figure>
+          <img src="history.jpg" alt="Maintenance History tab with intervention form and history by tag">
+          <figcaption>Logging interventions by tag.</figcaption>
+        </figure>
+        <figure>
+          <img src="import.jpg" alt="Project Import tab for uploading a datasheet PDF">
+          <figcaption>Datasheet PDF import with AI extraction.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h3><span class="sn">06</span>What I would do next</h3>
+      <p>The system is not yet connected to JESA's maintenance and control systems (SAP PM, DCS) and does not receive live data from the field. The next steps are richer vendor data, integration with maintenance software, and, once enough real failure history exists, a machine-learning layer on top of the same architecture.</p>
+      <blockquote>What I take from this project: in industrial AI, the quality and traceability of the data matter more than the model.</blockquote>
+      <p class="note">Code: <a href="https://github.com/MarouaHakkak/magflow-ai-demo">public demo on GitHub</a> (runs on a synthetic database; the real project data stays confidential).</p>
+    </section>
+
+  </div>
+</article>
+
+<article class="case" id="mecanum">
+  <div class="case-head">
+    <span class="kicker">02 · Internship · Gretin Innovation</span>
+    <h2>Mecanum wheel for a 4-tonne industrial AGV</h2>
+    <p class="lede">An omnidirectional wheel for an automated guided vehicle that moves heavy goods inside factories. I designed it in SolidWorks, sized it by hand calculation and finite-element analysis, and built a full-scale 3D-printed prototype to validate the geometry and assembly.</p>
+  </div>
+
+  <dl class="spec">
+    <div><dt>Where</dt><dd>Gretin Innovation, design office, Tangier</dd></div>
+    <div><dt>When</dt><dd>Jul – Aug 2025 · 2 months</dd></div>
+    <div><dt>My role</dt><dd>Wheel design, strength calculations, prototype</dd></div>
+    <div><dt>Tools</dt><dd>SolidWorks · SolidWorks Simulation · Ultimaker Cura · FDM printing</dd></div>
+  </dl>
+
+  <div class="figs">
+    <div class="fig"><b>1&nbsp;t</b><span>design load per wheel, for a robot carrying at least 4 tonnes</span></div>
+    <div class="fig"><b>Ø200</b><span>mm wheel with 16 rollers set at 45°</span></div>
+    <div class="fig hl"><b>1.5</b><span>safety factor on the hub in FEA (≈184 MPa vs 282.7 MPa yield)</span></div>
+    <div class="fig"><b>34&nbsp;h</b><span>of printing for the full-scale PLA prototype</span></div>
+  </div>
+
+  <div class="body">
+
+    <section>
+      <h3><span class="sn">01</span>The problem</h3>
+      <p>Gretin Innovation was developing an AGV to carry loads of at least 4 tonnes between workstations. Factory aisles are narrow and cluttered, so the robot had to move sideways and turn on the spot. Mecanum wheels allow this: angled rollers around the rim split the wheel's rotation into forward and sideways components.</p>
+      <p>The challenge was to design such a wheel for about 1 tonne each, make it compatible with in-house 3D printing for the prototype, and keep it easy to assemble and maintain on an industrial floor with oil and debris.</p>
+    </section>
+
+    <section>
+      <h3><span class="sn">02</span>Design in SolidWorks</h3>
+      <p>I started from a functional analysis of the need, then modelled three parts:</p>
+      <ul>
+        <li><strong>Hub:</strong> Ø200 mm, with 16 angled bores for the rollers and 6 front holes to bolt it to the robot. Scalloped contours remove material without weakening the load path.</li>
+        <li><strong>Rollers:</strong> 16 barrel-shaped rollers at 45° to the axis of rotation, each turning freely on its own shaft.</li>
+        <li><strong>Coupling flange:</strong> connects the wheel to the motor shaft with a central bore and a keyway, so torque is transmitted without slip and the wheel can be removed.</li>
+      </ul>
+      <div class="two">
+        <figure>
+          <img src="mw-body.jpg" alt="SolidWorks model of the Mecanum wheel hub with angled roller mounts">
+          <figcaption>Hub with the 16 angled roller mounts.</figcaption>
+        </figure>
+        <figure>
+          <img src="mw-body-front.jpg" alt="Front view of the hub showing the six fixing holes">
+          <figcaption>Front view: 6 fixing holes and the central bore.</figcaption>
+        </figure>
+      </div>
+      <div class="two">
+        <figure>
+          <img src="mw-roller.jpg" alt="SolidWorks model of a barrel-shaped roller">
+          <figcaption>Roller, mounted at 45°.</figcaption>
+        </figure>
+        <figure>
+          <img src="mw-flange.jpg" alt="Coupling flange with keyway and six bolt holes">
+          <figcaption>Coupling flange with keyway for the motor shaft.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h3><span class="sn">03</span>Strength analysis</h3>
+      <p>I checked every load-bearing part twice: once with hand calculations, then with a linear static finite-element study in SolidWorks Simulation, using 1 tonne (9,810 N) per wheel.</p>
+      <div class="two">
+        <figure>
+          <img src="mw-fea-body.jpg" alt="Von Mises stress map of the hub under one tonne, maximum about 184 MPa">
+          <figcaption>Hub under 1 t: stress peaks around the bolt holes, below the yield limit.</figcaption>
+        </figure>
+        <figure>
+          <img src="mw-fea-roller.jpg" alt="Von Mises stress map of a roller, maximum near the central bore">
+          <figcaption>Roller with half the wheel load: the maximum sits at the shaft bore.</figcaption>
+        </figure>
+      </div>
+      <p>The bolt check is where the calculation changed the design. With only two rollers touching the ground, each roller fixing takes 4,905 N.</p>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Fastener</th><th>Load per screw</th><th>Stress</th><th>Allowable (class 8.8)</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>Roller screw M4</td><td class="num">4,905 N</td><td class="num">390 MPa</td><td class="num">384 MPa</td><td>Fails, replaced</td></tr>
+            <tr><td>Roller screw M5</td><td class="num">4,905 N</td><td class="num">250 MPa</td><td class="num">384 MPa</td><td>Adopted</td></tr>
+            <tr><td>Hub bolts (×6)</td><td class="num">1,635 N</td><td class="num">42 MPa</td><td class="num">384 MPa</td><td>OK</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>So the M4 screws in the original design were upgraded to M5, which brings the stress to about 65% of the allowable.</p>
+    </section>
+
+    <section>
+      <h3><span class="sn">04</span>Prototype</h3>
+      <p>I exported the parts to STL, sliced them in Ultimaker Cura and printed a full-scale prototype in PLA on an FDM printer (0.4 mm nozzle, 0.12 mm layers, 10–45% infill), about 34 hours in total. Screws and shafts were bought in steel rather than printed.</p>
+      <p>The assembled prototype confirmed the CAD geometry, the fit of every part and the wheel's motion. It also confirmed what the calculations implied: PLA cannot carry the real service load, so the production wheel must be made in steel or aluminium.</p>
+    </section>
+
+    <section>
+      <h3><span class="sn">05</span>What I would do next</h3>
+      <p>Manufacture the wheel in metal and test it under real load, study fatigue under repeated loading, and lighten the hub with topology optimisation.</p>
+      <blockquote>What I take from this project: a calculation is worth doing when it can change the design. Here it caught an undersized screw before anything was built.</blockquote>
+    </section>
+
+  </div>
+</article>
+
+<article class="case" id="rover">
+  <div class="case-head">
+    <span class="kicker">03 · Academic project · ENSA Tétouan · team of 3</span>
+    <h2>Red-object tracking robot with ROS 2</h2>
+    <p class="lede">A differential-drive mobile robot that finds a red object with its camera and turns to follow it. We took it from a simulated model in Gazebo to a real robot driven by an ESP32, with the same ROS 2 control stack in both.</p>
+  </div>
+
+  <dl class="spec">
+    <div><dt>Context</dt><dd>Mobile robotics course project, 2025–2026</dd></div>
+    <div><dt>Team</dt><dd>Meriem Daifi, Moussa Abdellah, Maroua Hakkak</dd></div>
+    <div><dt>Hardware</dt><dd>ESP32 · DC motors with encoders · motor driver · onboard camera</dd></div>
+    <div><dt>Software</dt><dd>ROS 2 · ros2_control · URDF/Xacro · Gazebo · RViz · OpenCV</dd></div>
+  </dl>
+
+  <div class="body">
+
+    <section>
+      <h3><span class="sn">01</span>The goal</h3>
+      <p>Design and build a two-wheel differential robot (plus a caster for stability) that tracks a red object in real time, and validate it first in simulation, then on real hardware.</p>
+    </section>
+
+    <section>
+      <h3><span class="sn">02</span>How it works</h3>
+      <ul>
+        <li><strong>Model:</strong> the robot is described in URDF/Xacro (base, two driven wheels on revolute joints, caster, inertia and collision) and checked in RViz and Gazebo.</li>
+        <li><strong>Control:</strong> ros2_control with the diff_drive_controller converts velocity commands into wheel speeds and computes odometry.</li>
+        <li><strong>Hardware link:</strong> a custom hardware interface implements read() and write() over serial to the ESP32, which reads the encoders and drives the motors.</li>
+        <li><strong>Vision:</strong> a tracking node converts each frame to HSV, thresholds the red pixels, finds the object's centroid and turns the horizontal error into an angular velocity command.</li>
+      </ul>
+      <div class="two">
+        <figure>
+          <img src="mr-tracking.jpg" alt="Tracking node pipeline: RGB to HSV conversion, red threshold, centroid and error, then a velocity command">
+          <figcaption>Tracking node: camera image in, velocity command out.</figcaption>
+        </figure>
+        <figure>
+          <img src="mr-hwif.jpg" alt="Hardware interface diagram: controller manager and diff drive controller on the PC, read and write loops over serial to the ESP32 and motors">
+          <figcaption>Custom hardware interface between ROS 2 and the ESP32.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h3><span class="sn">03</span>Results</h3>
+      <p>The robot tracked the red object both in Gazebo and on the real robot. The main limits we saw were sensitivity to lighting changes and sensor noise.</p>
+      <div class="two">
+        <figure>
+          <img src="mr-gazebo.jpg" alt="Gazebo simulation of the robot facing a red cube">
+          <figcaption>Tracking in Gazebo simulation.</figcaption>
+        </figure>
+        <figure>
+          <img src="mr-real.jpg" alt="Photo of the assembled real robot with its wiring">
+          <figcaption>The real robot during testing.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h3><span class="sn">04</span>Next steps</h3>
+      <p>PID control on the heading for smoother tracking, filtering to reduce noise, learning-based detection instead of a colour threshold, and autonomous navigation with Nav2.</p>
+    </section>
+
+  </div>
+</article>
+
+<article class="case" id="cell">
+  <div class="case-head">
+    <span class="kicker">04 · Personal project</span>
+    <h2>Smart industrial manufacturing cell</h2>
+    <p class="lede">An automated cell that inspects components and sorts them into a good bin or a reject bin, for an automotive context. I designed its control logic as a seven-state machine on an ESP32, simulated the whole cell in Wokwi, and validated it with documented test cases and a production report.</p>
+  </div>
+
+  <dl class="spec">
+    <div><dt>Type</dt><dd>Personal project, simulation (not a physical prototype)</dd></div>
+    <div><dt>When</dt><dd>Nov 2026</dd></div>
+    <div><dt>My role</dt><dd>Specification, state machine, wiring, testing and validation</dd></div>
+    <div><dt>Tools</dt><dd>ESP32 · Arduino C++ · Wokwi · Python (matplotlib) log analysis</dd></div>
+  </dl>
+
+  <div class="figs">
+    <div class="fig"><b>7</b><span>machine states, from idle to emergency stop and fault</span></div>
+    <div class="fig"><b>18</b><span>documented test cases</span></div>
+    <div class="fig hl"><b>15/15</b><span>re-run tests passed on the final firmware</span></div>
+    <div class="fig"><b>13/13</b><span>parts sorted to the correct bin in the regression run</span></div>
+  </div>
+
+  <div class="body">
+
+    <section>
+      <h3><span class="sn">01</span>The goal</h3>
+      <p>Build the control logic of a small production cell end to end: a part arrives on a conveyor, is inspected, and a servo-driven gate routes it to PASS or FAIL. The cell must also behave safely when something goes wrong: an emergency stop, an operator stop, or a part that jams.</p>
+    </section>
+
+    <section>
+      <h3><span class="sn">02</span>How it works</h3>
+      <ul>
+        <li><strong>State machine:</strong> idle, running, inspecting, sort PASS, sort FAIL, emergency stop (latched) and fault. Outputs are set only from the current state.</li>
+        <li><strong>Inputs:</strong> Start, Stop, Reset and E-stop buttons, a part-present button standing in for an IR sensor, and a switch standing in for the inspection sensor. All inputs are debounced (30 ms).</li>
+        <li><strong>Outputs:</strong> a servo gate (home 90°, PASS 45°, FAIL 135°), a conveyor (LED stand-in), a running light and a fault lamp: steady for an emergency stop, blinking for a process fault.</li>
+        <li><strong>Safety logic:</strong> the E-stop latches from any state, the gate holds its position when stopped, and a Reset returns the cell to idle but can never restart it.</li>
+        <li><strong>Fault detection:</strong> if a part is still detected 2 s after sorting, the cell declares a part jam. Reset is refused until the part is removed.</li>
+      </ul>
+      <div class="two">
+        <figure>
+          <img src="smc-circuit.jpg" alt="Wokwi circuit: ESP32 connected to a servo, five pushbuttons, a slide switch and an LED">
+          <figcaption>ESP32 wiring in Wokwi at the servo-gate stage; conveyor and fault lamps were added later.</figcaption>
+        </figure>
+        <figure>
+          <img src="smc-fault.jpg" alt="Serial monitor log showing a FAIL part sorted, then a part jam fault and the fault lamp blinking">
+          <figcaption>Machine log: a part jams after sorting, the cell enters FAULT and the lamp blinks.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h3><span class="sn">03</span>Production indicators</h3>
+      <p>The firmware counts parts, PASS and FAIL, faults and emergency stops, and measures each part's cycle time. A Python script reads the machine log and produces a summary and a chart.</p>
+      <figure>
+        <img src="smc-report.jpg" alt="Bar charts of cycle time per part for 10 parts and a reject rate of 40 percent">
+        <figcaption>10-part run: average cycle 2.29 s against a nominal 2.00 s; 6 PASS, 4 FAIL. Simulated values: the reject rate reflects the operator's PASS/FAIL choices.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h3><span class="sn">04</span>Validation and demo</h3>
+      <p>Each feature was tested as it was built, then the final firmware was re-tested in one regression run. All re-run tests passed, and every part went to the correct bin.</p>
+      <figure>
+        <video src="smc-demo.mp4" controls preload="metadata" playsinline></video>
+        <figcaption>Demo of the Wokwi simulation (about 1 minute).</figcaption>
+      </figure>
+      <p class="note">Limits: this is a simulation with buttons and LEDs standing in for sensors and motors. The emergency stop is a software exercise, not a certified safety function. <a href="https://github.com/MarouaHakkak/smart-manufacturing-cell">Firmware, test plan and analysis on GitHub</a>.</p>
+    </section>
+
+    <section>
+      <h3><span class="sn">05</span>What I would do next</h3>
+      <p>Port the same logic to an industrial PLC, design the gate and conveyor in SolidWorks, and build a low-voltage physical prototype with real sensors.</p>
+      <blockquote>What I take from this project: a machine is defined as much by what it does when something goes wrong as by its normal cycle.</blockquote>
+    </section>
+
+  </div>
+</article>
+
+<section class="index" id="other" style="padding-top:8px">
+  <h2>Other academic projects</h2>
+  <ol>
+    <li><span class="n">·</span><span><span style="font-family:var(--display);font-weight:700;font-size:19px">Intelligent traffic-flow management</span><span class="d">Team project, ENSA Tétouan: real-time vehicle detection and tracking with computer vision, flow analysis and automated decisions to optimise traffic.</span></span><span></span></li>
+    <li><span class="n">·</span><span><span style="font-family:var(--display);font-weight:700;font-size:19px">Automotive air-conditioning model</span><span class="d">Modelling and simulation of the refrigeration cycle in MATLAB/Simulink.</span></span><span></span></li>
+  </ol>
 </section>
 
-<section id="experience" class="alt">
-  <div class="wrap">
-    <h2>Experience &amp; education</h2>
-    <div class="item">
-      <div class="when">Feb – Jul 2026</div>
-      <div>
-        <h3>Final-Year Engineering Intern, Instrumentation &amp; Control</h3>
-        <div class="meta">JESA (joint venture of OCP and Worley), Casablanca</div>
-        <ul>
-          <li>Analysed data from 142 electromagnetic flowmeters across 11 OCP projects to assess their real-world reliability</li>
-          <li>Designed MagFlow AI; supported flowmeter and material selection based on fluid properties and CAPEX/OPEX</li>
-        </ul>
-      </div>
-    </div>
-    <div class="item">
-      <div class="when">Jul – Aug 2025</div>
-      <div>
-        <h3>Mechatronics Engineering Intern</h3>
-        <div class="meta">Gretin Innovation, Tangier</div>
-        <ul><li>Designed, 3D-printed and tested Mecanum wheels for an industrial robot</li></ul>
-      </div>
-    </div>
-    <div class="item">
-      <div class="when">2020 – 2026</div>
-      <div>
-        <h3>State Engineering Degree in Mechatronics Engineering</h3>
-        <div class="meta">National School of Applied Sciences (ENSA) Tétouan, Abdelmalek Essaadi University · integrated preparatory cycle + engineering cycle · final-year project graded 18.5/20</div>
-      </div>
-    </div>
+<article class="case" id="more">
+  <div class="case-head">
+    <span class="kicker">06 · Certifications and contact</span>
+    <h2>Keep learning, get in touch</h2>
+    <p class="lede">After graduating, I kept building skills in robotics and industrial IoT. I am looking for a role in automation, instrumentation, maintenance or process engineering, ideally in automotive.</p>
   </div>
-</section>
+  <div class="body">
+    <section>
+      <h3><span class="sn">01</span>Certifications</h3>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Certificate</th><th>Issued by</th><th>Date</th><th>Verify</th></tr></thead>
+          <tbody>
+            <tr><td>Basics of Robotics</td><td>Siemens Digital Industries Software, via Coursera</td><td class="num">Dec 2026</td><td><a href="https://coursera.org/verify/Q902IKZIAF4H">Check certificate</a></td></tr>
+            <tr><td>Foundations of Industrial IoT Devices, Data Flow &amp; Security</td><td>Packt, via Coursera</td><td class="num">Dec 2026</td><td><a href="https://coursera.org/verify/F658GYI2XG1J">Check certificate</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section>
+      <h3><span class="sn">02</span>Contact</h3>
+      <ul>
+        <li><strong>Email:</strong> <a href="mailto:marouahakkak@gmail.com">marouahakkak@gmail.com</a></li>
+        <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/maroua-hakkak">linkedin.com/in/maroua-hakkak</a></li>
+        <li><strong>GitHub:</strong> <a href="https://github.com/MarouaHakkak">github.com/MarouaHakkak</a></li>
+        <li><strong>CV:</strong> <a href="cv.html">web version</a></li>
+        <li><strong>Languages:</strong> Arabic (native), English, French, Spanish (learning)</li>
+      </ul>
+    </section>
+  </div>
+</article>
 
-<section id="skills">
-  <div class="wrap">
-    <h2>Skills</h2>
-    <div class="skills">
-      <div><b>Automation &amp; control</b><span>Siemens TIA Portal, STEP 7, PLC programming, MATLAB/Simulink, state machines</span></div>
-      <div><b>Instrumentation &amp; maintenance</b><span>Industrial instrumentation, drift and reliability indicators, maintenance planning</span></div>
-      <div><b>Embedded &amp; programming</b><span>ESP32, Arduino, C++, Python, VHDL, MySQL</span></div>
-      <div><b>CAD &amp; mechanical</b><span>SolidWorks, CATIA V5, AutoCAD, Abaqus, FEA, 3D printing</span></div>
-      <div><b>Certifications</b><span>Basics of Robotics (Siemens, Coursera) · Foundations of Industrial IoT (Packt, Coursera)</span></div>
-      <div><b>Languages</b><span>Arabic (native) · English · French · Spanish (learning)</span></div>
-    </div>
-  </div>
-</section>
+</main>
 
-<footer id="contact">
-  <div class="wrap">
-    <h2>Contact</h2>
-    <div class="links">
-      <a href="mailto:marouahakkak@gmail.com">marouahakkak@gmail.com</a> ·
-      <a href="https://www.linkedin.com/in/maroua-hakkak" target="_blank" rel="noopener">LinkedIn</a> ·
-      <a href="https://github.com/MarouaHakkak" target="_blank" rel="noopener">GitHub</a>
-    </div>
-    <p>Casablanca, Morocco · Open to roles in automation, instrumentation, maintenance or process engineering</p>
-    <small>© 2026 Maroua Hakkak</small>
-  </div>
+<footer>
+  <div class="wrap">Maroua Hakkak · Mechatronics Engineer · Morocco · MagFlow AI is shown with JESA's agreement.</div>
 </footer>
 
 </body>
