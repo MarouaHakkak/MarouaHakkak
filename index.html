@@ -1,108 +1,247 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Maroua Hakkak - Ingénieure Mécatronique</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        body { font-family: 'Segoe UI', sans-serif; background: #f8f9fa; }
-        .hero { background: linear-gradient(135deg, #007bff, #0056b3); color: white; padding: 80px 0; text-align: center; }
-        .photo { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; border: 6px solid white; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
-        section { padding: 60px 0; }
-        .card { transition: 0.3s; }
-        .card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maroua Hakkak · Mechatronics Engineer</title>
+<meta name="description" content="Maroua Hakkak, mechatronics engineer (ENSA Tétouan, 2026): instrumentation, automation and predictive maintenance projects.">
+<style>
+  :root {
+    --navy: #0b2545; --blue: #1d4ed8; --sky: #e8f0fe; --ink: #1f2937;
+    --muted: #5b6474; --line: #e5e7eb; --bg: #f7f9fc; --white: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+         color: var(--ink); background: var(--bg); line-height: 1.6; }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+
+  /* Nav */
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,0.92);
+        backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 58px; }
+  nav .brand { font-weight: 700; color: var(--navy); }
+  nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; }
+  nav ul a { color: var(--muted); font-size: 15px; }
+
+  /* Hero */
+  .hero { background: linear-gradient(135deg, var(--navy) 0%, #13315c 55%, var(--blue) 100%);
+          color: var(--white); padding: 72px 0 64px; }
+  .hero .wrap { display: flex; align-items: center; gap: 40px; }
+  .hero img { width: 170px; height: 170px; border-radius: 50%; object-fit: cover;
+              border: 5px solid rgba(255,255,255,0.9); flex: 0 0 auto; }
+  .hero h1 { margin: 0; font-size: 40px; letter-spacing: -0.5px; }
+  .hero .role { margin: 6px 0 14px; font-size: 20px; color: #cfe0ff; }
+  .hero p { margin: 0 0 22px; max-width: 620px; color: #e7eefc; }
+  .btn { display: inline-block; padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 15px;
+         margin: 0 8px 8px 0; }
+  .btn-light { background: var(--white); color: var(--navy); }
+  .btn-ghost { border: 1.5px solid rgba(255,255,255,0.7); color: var(--white); }
+  .btn:hover { text-decoration: none; opacity: 0.92; }
+
+  section { padding: 60px 0; }
+  section.alt { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  h2 { font-size: 28px; color: var(--navy); margin: 0 0 26px; }
+  h3 { margin: 0 0 6px; font-size: 20px; color: var(--navy); }
+
+  /* Projects */
+  .project { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center;
+             background: var(--white); border: 1px solid var(--line); border-radius: 14px;
+             padding: 26px; margin-bottom: 24px; }
+  .project .visual { border-radius: 10px; overflow: hidden; background: var(--sky); min-height: 210px;
+                     display: flex; align-items: center; justify-content: center; }
+  .project .visual img { width: 100%; display: block; }
+  .visual.mag { background: linear-gradient(135deg, #0b2545, #1d4ed8); color: #fff; padding: 26px; align-self: stretch; }
+  .visual.mag .big { font-size: 46px; font-weight: 800; line-height: 1; }
+  .visual.mag .small { font-size: 14px; color: #cfe0ff; margin-top: 8px; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; color: var(--blue); background: var(--sky);
+         border-radius: 999px; padding: 3px 10px; margin: 0 6px 6px 0; }
+  .meta { color: var(--muted); font-size: 14px; margin-bottom: 10px; }
+  .project ul { margin: 10px 0 14px; padding-left: 20px; }
+  .note { font-size: 13px; color: var(--muted); }
+
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+  .card h4 { margin: 0 0 6px; color: var(--navy); font-size: 16px; }
+  .card p { margin: 0; color: var(--muted); font-size: 14px; }
+
+  /* Timeline */
+  .item { display: grid; grid-template-columns: 170px 1fr; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .item:last-child { border-bottom: none; }
+  .item .when { color: var(--muted); font-size: 14px; font-weight: 600; }
+  .item ul { margin: 6px 0 0; padding-left: 20px; }
+
+  /* Skills */
+  .skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px 30px; }
+  .skills div b { display: block; color: var(--navy); margin-bottom: 4px; }
+  .skills div span { color: var(--muted); font-size: 15px; }
+
+  footer { background: var(--navy); color: #cfe0ff; padding: 46px 0; text-align: center; }
+  footer h2 { color: var(--white); }
+  footer a { color: var(--white); font-weight: 600; }
+  footer .links { font-size: 17px; margin-bottom: 14px; }
+  footer small { color: #9fb3d9; }
+
+  @media (max-width: 760px) {
+    nav ul { display: none; }
+    .hero .wrap { flex-direction: column; text-align: center; }
+    .hero h1 { font-size: 32px; }
+    .project { grid-template-columns: 1fr; padding: 20px; }
+    .grid3, .skills { grid-template-columns: 1fr; }
+    .item { grid-template-columns: 1fr; gap: 4px; }
+  }
+</style>
 </head>
 <body>
 
-    <!-- Hero -->
-    <section class="hero">
-        <div class="container">
-            <img src="https://via.placeholder.com/300" alt="Maroua Hakkak" class="photo mb-4">
-            <h1>MAROUA HAKKAK</h1>
-            <h3>Élève Ingénieure en Génie Mécatronique</h3>
-            <p class="lead">Passionnée d'innovation | Conception 3D | Simulation | Robotique</p>
-            <a href="#projets" class="btn btn-light btn-lg mt-3">Voir mes projets</a>
+<nav>
+  <div class="wrap">
+    <span class="brand">Maroua Hakkak</span>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <img src="photo.jpg" alt="Portrait of Maroua Hakkak">
+    <div>
+      <h1>Maroua Hakkak</h1>
+      <div class="role">Mechatronics Engineer · Instrumentation, Automation &amp; Predictive Maintenance</div>
+      <p>State Engineering Degree in Mechatronics (ENSA Tétouan, 2026), based in Casablanca, Morocco. I turn industrial measurements into decisions engineers can trust, from instrument data and control logic to validated tools.</p>
+      <a class="btn btn-light" href="#projects">See my projects</a>
+      <a class="btn btn-ghost" href="https://github.com/MarouaHakkak" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/maroua-hakkak" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</header>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Featured projects</h2>
+
+    <div class="project">
+      <div class="visual mag">
+        <div>
+          <div class="big">97.6%</div>
+          <div class="small">match with engineers' real material choices across three case studies</div>
+          <div class="small" style="margin-top:18px">142 flowmeters · 11 industrial projects · 50 fluids · 27 vendor models</div>
         </div>
-    </section>
+      </div>
+      <div>
+        <h3>MagFlow AI</h3>
+        <div class="meta">Final-year project · JESA (OCP × Worley), Instrumentation &amp; Control · Feb–Jul 2026</div>
+        <span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">Expert system</span><span class="tag">Predictive maintenance</span>
+        <ul>
+          <li>Decision-support tool for electromagnetic flowmeters: material selection, vendor matching (ASME B16.5 checks), TCO and drift-risk assessment</li>
+          <li>Defined 13 drift indicators and a 7-horizon maintenance plan</li>
+          <li>Web app with dashboard, maintenance history, PDF datasheet import and an LLM assistant</li>
+        </ul>
+        <a href="https://github.com/MarouaHakkak/magflow-ai-demo" target="_blank" rel="noopener">View on GitHub →</a>
+        <div class="note">Public demo runs on synthetic data; project data stays confidential.</div>
+      </div>
+    </div>
 
-    <!-- Projets -->
-    <section id="projets" class="bg-white">
-        <div class="container">
-            <h2 class="text-center mb-5">Projets & Expériences</h2>
-            <div class="row g-4">
+    <div class="project">
+      <div class="visual">
+        <img src="https://raw.githubusercontent.com/MarouaHakkak/smart-manufacturing-cell/main/wokwi_circuit.png" alt="Wokwi simulation of the ESP32 inspection and sorting cell">
+      </div>
+      <div>
+        <h3>Smart Industrial Manufacturing Cell</h3>
+        <div class="meta">Personal project · 2026</div>
+        <span class="tag">ESP32</span><span class="tag">C++</span><span class="tag">State machine</span><span class="tag">Wokwi</span>
+        <ul>
+          <li>Simulated inspection and sorting cell with a 7-state machine, E-stop and part-jam fault handling</li>
+          <li>Validated with an 18-case test plan, built and tested step by step from firmware v1 to v8</li>
+          <li>Production counters and cycle time analysed in Python (10-part run: avg cycle 2.29 s)</li>
+        </ul>
+        <a href="https://github.com/MarouaHakkak/smart-manufacturing-cell" target="_blank" rel="noopener">View on GitHub →</a>
+        <div class="note">Simulation only, not a physical machine.</div>
+      </div>
+    </div>
 
-                <div class="col-md-6">
-                    <div class="card h-100">
-                        <div class="card-body">
-                            <h5 class="card-title text-primary">Stage Gretin Innovation - Roue Mecanum</h5>
-                            <p class="card-text"><strong>Juillet - Août 2025</strong></p>
-                            <ul>
-                                <li>Étude du fonctionnement des roues Mecanum</li>
-                                <li>Modélisation 3D complète sur SolidWorks</li>
-                                <li>Impression 3D + tests physiques</li>
-                                <li>Validation par calculs RDM et simulations</li>
-                            </ul>
-                            <p><strong>→ Roue validée et prête pour robot industriel</strong></p>
-                        </div>
-                    </div>
-                </div>
+    <h3 style="margin:34px 0 14px">Other projects</h3>
+    <div class="grid3">
+      <div class="card">
+        <h4>Mecanum wheel design</h4>
+        <p>SolidWorks design and 3D-printed prototype for an omnidirectional industrial robot, validated in physical tests (Gretin Innovation).</p>
+      </div>
+      <div class="card">
+        <h4>Traffic-flow management</h4>
+        <p>Academic team project: real-time vehicle detection and tracking with computer vision, and automated decisions to optimise traffic.</p>
+      </div>
+      <div class="card">
+        <h4>Automotive air-conditioning model</h4>
+        <p>Academic project: modelling and simulation of the refrigeration cycle in MATLAB/Simulink.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-                <div class="col-md-6">
-                    <div class="card h-100">
-                        <div class="card-body">
-                            <h5 class="card-title text-primary">Modélisation Climatisation Automobile</h5>
-                            <p>Simulation complète du cycle frigorifique sous Matlab/Simulink</p>
-                        </div>
-                    </div>
-                </div>
+<section id="experience" class="alt">
+  <div class="wrap">
+    <h2>Experience &amp; education</h2>
+    <div class="item">
+      <div class="when">Feb – Jul 2026</div>
+      <div>
+        <h3>Final-Year Engineering Intern, Instrumentation &amp; Control</h3>
+        <div class="meta">JESA (joint venture of OCP and Worley), Casablanca</div>
+        <ul>
+          <li>Analysed data from 142 electromagnetic flowmeters across 11 OCP projects to assess their real-world reliability</li>
+          <li>Designed MagFlow AI; supported flowmeter and material selection based on fluid properties and CAPEX/OPEX</li>
+        </ul>
+      </div>
+    </div>
+    <div class="item">
+      <div class="when">Jul – Aug 2025</div>
+      <div>
+        <h3>Mechatronics Engineering Intern</h3>
+        <div class="meta">Gretin Innovation, Tangier</div>
+        <ul><li>Designed, 3D-printed and tested Mecanum wheels for an industrial robot</li></ul>
+      </div>
+    </div>
+    <div class="item">
+      <div class="when">2020 – 2026</div>
+      <div>
+        <h3>State Engineering Degree in Mechatronics Engineering</h3>
+        <div class="meta">National School of Applied Sciences (ENSA) Tétouan, Abdelmalek Essaadi University · integrated preparatory cycle + engineering cycle · final-year project graded 18.5/20</div>
+      </div>
+    </div>
+  </div>
+</section>
 
-                <div class="col-md-6">
-                    <div class="card h-100">
-                        <div class="card-body">
-                            <h5 class="card-title text-primary">Impact aérodynamique sur les systèmes ADAS</h5>
-                            <p>Modélisation des forces et analyse de la stabilité véhicule</p>
-                        </div>
-                    </div>
-                </div>
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div><b>Automation &amp; control</b><span>Siemens TIA Portal, STEP 7, PLC programming, MATLAB/Simulink, state machines</span></div>
+      <div><b>Instrumentation &amp; maintenance</b><span>Industrial instrumentation, drift and reliability indicators, maintenance planning</span></div>
+      <div><b>Embedded &amp; programming</b><span>ESP32, Arduino, C++, Python, VHDL, MySQL</span></div>
+      <div><b>CAD &amp; mechanical</b><span>SolidWorks, CATIA V5, AutoCAD, Abaqus, FEA, 3D printing</span></div>
+      <div><b>Certifications</b><span>Basics of Robotics (Siemens, Coursera) · Foundations of Industrial IoT (Packt, Coursera)</span></div>
+      <div><b>Languages</b><span>Arabic (native) · English · French · Spanish (learning)</span></div>
+    </div>
+  </div>
+</section>
 
-                <div class="col-md-6">
-                    <div class="card h-100">
-                        <div class="card-body">
-                            <h5 class="card-title text-primary">Systèmes fluidiques hydrauliques & pneumatiques</h5>
-                            <p>Analyse des écoulements et transmission de puissance</p>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Compétences rapides -->
-    <section class="bg-light">
-        <div class="container">
-            <h2 class="text-center mb-4">Compétences clés</h2>
-            <p class="text-center lead">
-                <strong>SolidWorks</strong> • <strong>Matlab/Simulink</strong> • <strong>C++</strong> • <strong>VHDL</strong> • <strong>AutoCAD</strong> • <strong>Catia V5</strong> • Impression 3D • RDM
-            </p>
-        </div>
-    </section>
-
-    <!-- Contact -->
-    <section class="bg-primary text-white">
-        <div class="container text-center py-5">
-            <h2>Contactez-moi</h2>
-            <p class="lead">
-                📱 +212 687-214705<br>
-                ✉️ marouahakkak@gmail.com<br>
-                📍 Casablanca, Maroc<br><br>
-                🔗 <a href="https://linkedin.com/in/Maroua-hakkak" class="text-white">LinkedIn</a> • 
-                <a href="https://github.com/Maroua-hakkak" class="text-white">GitHub</a>
-            </p>
-        </div>
-    </section>
+<footer id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <div class="links">
+      <a href="mailto:marouahakkak@gmail.com">marouahakkak@gmail.com</a> ·
+      <a href="https://www.linkedin.com/in/maroua-hakkak" target="_blank" rel="noopener">LinkedIn</a> ·
+      <a href="https://github.com/MarouaHakkak" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <p>Casablanca, Morocco · Open to roles in automation, instrumentation, maintenance or process engineering</p>
+    <small>© 2026 Maroua Hakkak</small>
+  </div>
+</footer>
 
 </body>
 </html>
