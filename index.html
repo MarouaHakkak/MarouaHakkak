@@ -137,6 +137,47 @@ footer{padding:32px 0 56px;color:var(--muted);font-size:14px;border-top:1px soli
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 html{scroll-behavior:smooth}
+
+/* ===== Colour redesign (24 Dec 2026) ===== */
+:root{--paper:#EEF3FA;--navy:#0B2545;--navy2:#13315C;--sky:#E6EEFB;--accent:#E85D04;--accent-soft:#FFE8D6;--blue:#1D4ED8}
+:root[data-theme="dark"]{--paper:#0A111C;--sky:#16233A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0A111C;--sky:#16233A}}
+body{background:var(--paper)}
+header.top{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 55%,var(--blue) 100%);color:#fff;border-bottom:0;padding:64px 0 56px}
+.top .photo{border:4px solid rgba(255,255,255,.9);box-shadow:0 18px 40px rgba(0,0,0,.35);border-radius:10px}
+.top .tag{color:#FFD7B5;border-color:#FFB37A;background:rgba(255,255,255,.06)}
+.top h1{color:#fff}
+.top .role{color:#CFE0FF}
+.top .intro{color:#E3ECFB}
+.links a{border-color:rgba(255,255,255,.75);color:#fff;background:rgba(255,255,255,.04)}
+.links a.main{background:#fff;color:var(--navy);border-color:#fff}
+.links a:hover{background:rgba(255,255,255,.16)}
+.links .txt{color:#CFE0FF}
+.focus li{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff}
+.index{background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:26px 28px 14px;margin-top:-28px;position:relative;box-shadow:0 14px 34px rgba(11,37,69,.10)}
+.index li a:hover{color:var(--blue)}
+.state.done{background:var(--sky);color:var(--blue)}
+article.case{border:0;border-radius:14px;box-shadow:0 14px 36px rgba(11,37,69,.10)}
+.case-head{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 70%,#1E3A8A 100%);color:#fff;border-bottom:0}
+.case-head .kicker{color:#FFB37A}
+.case-head h2{color:#fff}
+.case-head .lede{color:#DCE7FA}
+.spec{background:var(--sky);border-bottom:0}
+.spec div{border-right-color:rgba(29,78,216,.15)}
+.spec dt{color:var(--blue)}
+.figs{background:var(--sheet)}
+.fig b{color:var(--navy)}
+:root[data-theme="dark"] .fig b{color:#E6ECF3}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fig b{color:#E6ECF3}}
+.fig.hl b{color:var(--accent)}
+.body h3 .sn{color:var(--accent)}
+.layers li{border-top-color:var(--accent);background:var(--paper)}
+.layers li .mono{color:var(--accent)}
+blockquote{border-left-color:var(--accent);background:var(--sky)}
+th{background:var(--sky);color:var(--blue)}
+.chips li{background:var(--sky);border-color:transparent;color:var(--blue)}
+footer{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#CFE0FF;border-top:0;margin-top:56px}
+footer .wrap{text-align:center}
 </style>
 </head>
 <body>
